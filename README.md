@@ -71,6 +71,8 @@ SQLite está incluido en la biblioteca estándar de Python. Ejecuta el cliente y
 
    Abre la URL que muestra Streamlit. En **Gestión de tickets**, selecciona el ID de un ticket abierto y pulsa **Cerrar ticket**. El estado cambia a **Cerrado** en la tabla.
 
+> **Ojo con `consultar.py`:** no es un comando de solo lectura. Si existe el ticket con ID `1`, lo cierra antes de listar los registros. Para revisarlos sin cambiar su estado, usa la tabla del dashboard.
+
 ## Prueba manual de integración
 
 Con la API y el dashboard en ejecución, comprueba el ciclo con los datos simulados. Bogotá tiene una latencia de 135 ms y es la única sede que supera el umbral.
