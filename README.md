@@ -2,7 +2,7 @@
 
 NetOps Mini es un proyecto práctico en Python para simular el monitoreo de conectividad de varias sedes y gestionar incidentes de latencia. Una API FastAPI entrega métricas simuladas, un cliente genera tickets en SQLite y un dashboard Streamlit permite revisar y cerrar incidentes.
 
-El proyecto sirve como práctica de automatización de redes, APIs REST, SQL y visualización de indicadores operativos.
+El proyecto sirve como práctica de automatización de redes, APIs REST, SQL y visualización de indicadores operativos. Los datos son fijos: el cliente no mide enlaces reales ni se ejecuta en segundo plano.
 
 ## Cómo funciona
 
