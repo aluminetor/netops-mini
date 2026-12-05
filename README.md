@@ -67,6 +67,8 @@ SQLite está incluido en la biblioteca estándar de Python. Ejecuta el cliente y
    python -m streamlit run dashboard.py
    ```
 
+   La **Latencia media** se calcula sobre los tickets registrados, no sobre todas las sedes. El total incluye tickets abiertos y cerrados.
+
    Abre la URL que muestra Streamlit. En **Gestión de tickets**, selecciona el ID de un ticket abierto y pulsa **Cerrar ticket**. El estado cambia a **Cerrado** en la tabla.
 
 ## Prueba manual de integración
