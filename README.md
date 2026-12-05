@@ -41,7 +41,7 @@ python -m venv .venv
 python -m pip install fastapi uvicorn requests streamlit pandas
 ```
 
-SQLite está incluido en la biblioteca estándar de Python.
+SQLite está incluido en la biblioteca estándar de Python. Ejecuta el cliente y el dashboard desde la raíz para que ambos abran el mismo `netops.db`.
 
 ## Uso
 
