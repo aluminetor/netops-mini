@@ -21,6 +21,8 @@ API FastAPI → cliente Python → SQLite ↔ dashboard Streamlit
 
 La detección usa umbrales fijos de latencia. La API también devuelve la pérdida de paquetes como dato informativo.
 
+Una fila de `GET /sedes` se ve así: `{"nombre": "Bogotá", "latencia_ms": 135, "perdida_paquetes": 0.08}`.
+
 | Latencia | Resultado |
 | --- | --- |
 | Hasta 100 ms | Sin ticket |
