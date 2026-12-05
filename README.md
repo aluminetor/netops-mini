@@ -59,6 +59,8 @@ SQLite está incluido en la biblioteca estándar de Python. Ejecuta el cliente y
    python cliente.py
    ```
 
+   Si el cliente no logra conectar, comprueba primero que la API siga abierta en el puerto `8000`. El cliente configura un timeout de 5 segundos para la solicitud HTTP.
+
 3. Abre el dashboard desde esa misma carpeta.
 
    ```powershell
