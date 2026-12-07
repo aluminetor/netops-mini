@@ -84,6 +84,6 @@ SQLite está incluido en la biblioteca estándar de Python. Ejecuta el cliente y
 Con la API y el dashboard en ejecución, comprueba el ciclo con los datos simulados. Bogotá tiene una latencia de 135 ms y es la única sede que supera el umbral.
 
 1. Ejecuta `python cliente.py`. Si ya existe un ticket abierto de Bogotá, puedes usarlo como punto de partida. En caso contrario, debe aparecer uno de **Prioridad Media**.
-2. Ejecuta el cliente otra vez. La salida esperada es `TICKETS: []`.
+2. Ejecuta el cliente otra vez. La salida esperada es `TICKETS: []`: no se crearon tickets nuevos, pero el que ya estaba abierto sigue registrado.
 3. Cierra el ticket de Bogotá desde el dashboard y verifica que figure como **Cerrado**.
 4. Ejecuta nuevamente el cliente y recarga el dashboard. Debe aparecer un ticket **Abierto** con un ID nuevo y el anterior debe seguir en el historial.
