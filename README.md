@@ -79,6 +79,8 @@ SQLite está incluido en la biblioteca estándar de Python. Ejecuta el cliente y
 
 > **Ojo con `consultar.py`:** no es un comando de solo lectura. Si existe el ticket con ID `1`, lo cierra antes de listar los registros. Para revisarlos sin cambiar su estado, usa la tabla del dashboard.
 
+**Límite del historial:** la tabla no guarda fechas de apertura y cierre. Sirve para revisar estados, pero no permite calcular tiempos de atención o resolución.
+
 ## Prueba manual de integración
 
 Con la API y el dashboard en ejecución, comprueba el ciclo con los datos simulados. Bogotá tiene una latencia de 135 ms y es la única sede que supera el umbral.
