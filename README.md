@@ -53,6 +53,8 @@ SQLite está incluido en la biblioteca estándar de Python. Ejecuta el cliente y
    python -m uvicorn main:app --reload
    ```
 
+   `--reload` reinicia la API al detectar cambios en el código. Se usa para desarrollo local.
+
    Puedes consultar la [documentación interactiva de la API](http://127.0.0.1:8000/docs) o ver directamente las [métricas simuladas](http://127.0.0.1:8000/sedes).
 
 2. En otra terminal, desde la misma carpeta y con el entorno virtual activo, ejecuta el cliente. Este prepara la tabla `tickets` si todavía no existe.
