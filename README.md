@@ -29,6 +29,8 @@ Una fila de `GET /sedes` se ve así: `{"nombre": "Bogotá", "latencia_ms": 135, 
 | Más de 100 ms y hasta 150 ms | Prioridad Media |
 | Más de 150 ms | Prioridad Alta |
 
+En los valores límite, `100 ms` no genera ticket y `150 ms` todavía se clasifica como prioridad media.
+
 Cada incidente se registra como **Latencia elevada** con estado **Abierto**. En ejecuciones sucesivas, el cliente comprueba si existe un ticket abierto del mismo tipo para la misma sede antes de crear otro. El cierre es manual y el ticket cerrado queda en el historial.
 
 ## Instalación
