@@ -16,7 +16,7 @@ API FastAPI → cliente Python → SQLite ↔ dashboard Streamlit
 | `cliente.py` | Consulta la API una vez por ejecución, aplica los umbrales y registra los tickets nuevos. |
 | `database.py` | Crea la tabla de tickets y contiene las operaciones para guardar, comprobar y cerrar incidentes. |
 | `dashboard.py` | Muestra el total de tickets, la latencia media de los incidentes, el total de prioridad alta, un gráfico por prioridad y la tabla de incidentes. Permite cerrar tickets abiertos. |
-| `consultar.py` | Lista tickets y muestra su latencia media y el total en consola. Al ejecutarse, primero intenta cerrar el ticket con ID 1. |
+| `consultar.py` | Consulta tickets en consola sin modificar la base. Puede filtrar por estado. |
 | `netops.db` | Almacena los tickets abiertos y cerrados. Los scripts usan este archivo desde el directorio de trabajo. |
 
 La detección usa umbrales fijos de latencia. La API también devuelve la pérdida de paquetes como dato informativo.
@@ -40,7 +40,7 @@ Necesitas Python 3 con `pip`. Desde la raíz del proyecto, ejecuta en PowerShell
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install fastapi uvicorn requests streamlit pandas
+python -m pip install -r requirements.txt
 ```
 
 SQLite está incluido en la biblioteca estándar de Python. Ejecuta el cliente y el dashboard desde la raíz para que ambos abran el mismo `netops.db`.
@@ -77,7 +77,17 @@ SQLite está incluido en la biblioteca estándar de Python. Ejecuta el cliente y
 
    Abre la URL que muestra Streamlit. En **Gestión de tickets**, selecciona el ID de un ticket abierto y pulsa **Cerrar ticket**. El estado cambia a **Cerrado** en la tabla.
 
-> **Ojo con `consultar.py`:** no es un comando de solo lectura. Si existe el ticket con ID `1`, lo cierra antes de listar los registros. Para revisarlos sin cambiar su estado, usa la tabla del dashboard.
+### Consultar tickets desde la terminal
+
+```powershell
+python consultar.py
+python consultar.py --estado Abierto
+python consultar.py --estado Cerrado
+```
+
+La consulta abre SQLite en modo de solo lectura. El total y el promedio se calculan sobre los tickets mostrados. Usa `--db ruta/al/archivo.db` para elegir otra base existente. Los tickets se siguen cerrando desde el dashboard.
+
+Para comprobar que la consulta no cambia los tickets y funciona con una tabla vacía, ejecuta `python -m unittest discover -s tests -v`.
 
 **Límite del historial:** la tabla no guarda fechas de apertura y cierre. Sirve para revisar estados, pero no permite calcular tiempos de atención o resolución.
 
