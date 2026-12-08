@@ -1,34 +1,31 @@
+import argparse
 import sqlite3
-from database import cerrar_ticket
-
-cerrar_ticket(1)
-
-conexion = sqlite3.connect("netops.db")
-cursor = conexion.cursor()
-
-cursor.execute("SELECT * FROM tickets")
-
-tickets = cursor.fetchall()
-
-for ticket in tickets:
-    print(ticket)
+from contextlib import closing
+from pathlib import Path
 
 
-cursor.execute("""
-    SELECT AVG(latencia_ms)
-    FROM tickets
-""")
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Consulta tickets sin modificar la base.")
+    parser.add_argument("--db", type=Path, default=Path("netops.db"), help="Ruta a la base de tickets.")
+    args = parser.parse_args(argv)
 
-promedio = cursor.fetchone()[0]
+    try:
+        with closing(sqlite3.connect(args.db.resolve().as_uri() + "?mode=ro", uri=True)) as conexion:
+            tickets = conexion.execute(
+                "SELECT id, sede, tipo, latencia_ms, prioridad, estado FROM tickets ORDER BY id"
+            ).fetchall()
+    except sqlite3.Error as error:
+        parser.exit(1, f"No se pudo consultar {args.db}: {error}. Revisa la ruta o ejecuta primero cliente.py.\n")
 
-print(f"Latencia promedio: {promedio:.2f} ms")
+    for ticket in tickets:
+        print(ticket)
+    if tickets:
+        promedio = sum(ticket[3] for ticket in tickets) / len(tickets)
+        print(f"Latencia promedio: {promedio:.2f} ms")
+    else:
+        print("Latencia promedio: sin datos")
+    print(f"Cantidad de tickets: {len(tickets)}")
 
 
-cursor.execute("""
-    SELECT COUNT(*) FROM tickets
-""")
-cantidad_tickets = cursor.fetchone()[0]
-print(f"Cantidad de tickets: {cantidad_tickets}")
-
-
-conexion.close()
+if __name__ == "__main__":
+    main()
